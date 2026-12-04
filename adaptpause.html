@@ -103,6 +103,7 @@ body.inard .ardwrap{display:none}
 .mline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:.7em;font-size:.95em}.mline .chip{padding:.35em .8em}
 footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
 </style>
+<script>fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptpause.json").then(function(r){return r.json();}).then(function(n){return fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptpause.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify((n||0)+1)});}).catch(function(){});</script>
 </head>
 <body>
 
