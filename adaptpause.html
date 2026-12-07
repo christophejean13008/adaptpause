@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adaptpause – Oral, pause active, retour au calme</title>
+<title>Adaptpause – Pause active, retour au calme</title>
 <style>
 :root{--bg:#0f1b2d;--card:#18294a;--txt:#f4f6fb;--mut:#a9b6cf;--acc:#4fa3ff;--ok:#3ecf8e;--warn:#ffb020;--bad:#ff5d5d}
 *{box-sizing:border-box}
@@ -103,7 +103,6 @@ body.inard .ardwrap{display:none}
 .mline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:.7em;font-size:.95em}.mline .chip{padding:.35em .8em}
 footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
 </style>
-<script>(function(){if(document.referrer&&document.referrer.indexOf('christophejean13008.github.io/all/')>=0)return;fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptpause.json").then(function(r){return r.json();}).then(function(n){return fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptpause.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify((n||0)+1)});}).catch(function(){});})();</script>
 </head>
 <body>
 
@@ -128,16 +127,10 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
 <!-- ACCUEIL / RÉGLAGES -->
 <section id="home" class="screen on">
   <h1>⏱️ Adaptpause</h1>
-  <div class="sub">Temps d'oral limité → pause active → retour au calme → gymnastique des doigts → silence.<br>Les élèves repartent concentrés.</div>
+  <div class="sub">Pause active → retour au calme → gymnastique des doigts → silence.<br>Les élèves repartent concentrés.</div>
   <div class="grid">
     <div class="box">
-      <h3>1. Temps d'oral collectif</h3>
-      <div class="chips" id="oralChips"></div>
-      <label class="row">Durée personnalisée <input type="range" id="oralMin" min="2" max="30" step="1"><span class="val" id="oralMinV"></span></label>
-      <label class="row">Alerte discrète avant la fin <input type="range" id="warnMin" min="0" max="5" step="1"><span class="val" id="warnMinV"></span></label>
-    </div>
-    <div class="box">
-      <h3>2. Pause active</h3>
+      <h3>1. Pause active</h3>
       <div class="chips" id="modeChips"></div>
       <label class="row">Durée <input type="range" id="activeMin" min="1" max="5" step="0.5"><span class="val" id="activeMinV"></span></label>
       <h3 style="margin-top:.8em">Thème</h3>
@@ -147,7 +140,7 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
       <label class="mline"><input type="checkbox" id="voice"> Voix qui lit les consignes <span class="note">(muette sur les ENI de la Ville)</span></label>
     </div>
     <div class="box">
-      <h3>3. Retour au calme, doigts, silence</h3>
+      <h3>2. Retour au calme, doigts, silence</h3>
       <label class="row">Yoga assis <input type="range" id="yogaMin" min="0" max="4" step="0.5"><span class="val" id="yogaMinV"></span></label>
       <label class="row">Gym des doigts <input type="range" id="fingMin" min="0" max="3" step="0.5"><span class="val" id="fingMinV"></span></label>
       <label class="row">Silence complet <input type="range" id="silSec" min="0" max="180" step="15"><span class="val" id="silSecV"></span></label>
@@ -155,37 +148,9 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
     </div>
   </div>
   <div class="ctrl">
-    <button class="main" id="startOral">▶ Lancer l'oral</button>
-    <button id="startPause">Lancer directement la pause</button>
+    <button class="main" id="startPause">▶ Lancer la pause active</button>
   </div>
   <footer>Espace : pause/reprise · → : étape suivante · Échap : quitter · F : plein écran</footer>
-</section>
-
-<!-- ORAL -->
-<section id="oral" class="screen">
-  <div class="tag">🗣️ Temps d'oral collectif</div>
-  <div class="ring">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle id="ringArc" cx="50" cy="50" r="46" fill="none" stroke="#4fa3ff" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
-    <div class="big" id="oralTime">10:00</div>
-  </div>
-  <div class="ctrl">
-    <button id="oralPause">⏸ Pause</button>
-    <button id="oralPlus">+1 min</button>
-    <button id="oralEnd">⏭ Terminer l'oral</button>
-    <button id="oralQuit">✖ Accueil</button>
-  </div>
-</section>
-
-<!-- ALARME / VALIDATION -->
-<section id="alarm" class="screen">
-  <div class="emo">🔔</div>
-  <h1>Fin du temps d'oral</h1>
-  <div class="sub" id="alarmSub"></div>
-  <div class="ctrl">
-    <button class="main go" id="goPause">✅ Lancer la pause active</button>
-    <button id="morePlus">+2 min d'oral</button>
-    <button id="alarmHome">Accueil</button>
-  </div>
 </section>
 
 <!-- DÉROULÉ -->
@@ -216,10 +181,10 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
 <!-- FIN -->
 <section id="end" class="screen" style="justify-content:center;text-align:center">
   <div style="font-size:16vh">🌟</div>
-  <h1>Prêts pour l'oral suivant</h1>
+  <h1>Prêts pour la suite !</h1>
   <div class="sub" id="endSub"></div>
   <div class="ctrl">
-    <button class="main" id="endOral">▶ Lancer l'oral suivant</button>
+    <button class="main" id="endOral">🔁 Relancer une pause</button>
     <button id="endHome">Accueil</button>
   </div>
 </section>
@@ -292,10 +257,10 @@ function autoTheme(d=new Date()){
  if(k>=621 && k<=831) return "ete";
  return "rentree";
 }
-const DEF = {oralMin:10,warnMin:1,activeMin:2,mode:"assis",theme:"auto",music:"synth",voice:false,yogaMin:1.5,fingMin:1,silSec:60,ardLevel:1,ardMin:8};
+const DEF = {oralMin:10,warnMin:1,activeMin:2,mode:"assis",theme:"auto",music:"all",voice:false,yogaMin:1.5,fingMin:1,silSec:60,ardLevel:1,ardMin:8};
 let S = Object.assign({},DEF);
 try{ Object.assign(S, JSON.parse(localStorage.getItem("adaptpause")||"{}")); }catch(e){}
-if(S.music!=="none") S.music="synth"; delete S.ytUrl;
+if(S.music!=="none"&&S.music!=="classic") S.music="all"; delete S.ytUrl;
 if(!S.v2){ S.voice=false; S.v2=1; }
 function save(){ try{localStorage.setItem("adaptpause",JSON.stringify(S));}catch(e){} }
 const $=id=>document.getElementById(id);
@@ -310,15 +275,14 @@ function fmtMin(v){ v=+v; if(v===0) return "off"; const m=Math.floor(v), s=Math.
 function slider(id,fmt){ const r=$(id); r.value=S[id]; const show=()=>{$(id+"V").textContent=fmt(r.value);}; show();
  r.oninput=()=>{S[id]=+r.value;save();show();renderChips();}; }
 function renderChips(){
- chips($("oralChips"),[[5,"5 min"],[8,"8 min"],[10,"10 min"],[12,"12 min"],[15,"15 min"]],"oralMin",()=>{$("oralMin").value=S.oralMin;$("oralMinV").textContent=fmtMin(S.oralMin);});
  chips($("lvlChips"),NIV.map((n,i)=>[i,n]),"ardLevel");
  chips($("modeChips"),[["assis","🪑 Assis – percussions corporelles"],["debout","🧍 Debout à côté de la chaise"]],"mode");
  chips($("themeChips"),[["auto","📅 Auto ("+THEMES[autoTheme()].label+")"],...Object.entries(THEMES).map(([k,t])=>[k,t.em+" "+t.label])],"theme");
- chips($("musicChips"),[["synth","🎲 Aléatoire"],["none","🔇 Aucune"]],"music");
+ chips($("musicChips"),[["all","🎲 Toutes"],["classic","🎻 Classique"],["none","🔇 Aucune"]],"music");
 }
 function initHome(){
  renderChips();
- slider("oralMin",fmtMin); slider("warnMin",v=>v==0?"off":v+" min"); slider("activeMin",fmtMin);
+ slider("activeMin",fmtMin);
  slider("ardMin",v=>v+" min"); slider("yogaMin",fmtMin); slider("fingMin",fmtMin); slider("silSec",v=>v==0?"off":(v>=60?fmtMin(v/60):v+" s"));
  $("voice").checked=S.voice; $("voice").onchange=()=>{S.voice=$("voice").checked;save();};
  $("themeNote").textContent="Les mouvements restent les mêmes, leur habillage change avec le thème.";
@@ -339,16 +303,46 @@ function wav(buf){const n=buf.length,ab=new ArrayBuffer(44+n*2),dv=new DataView(
  dv.setUint32(24,SR,true);dv.setUint32(28,SR*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,"data");dv.setUint32(40,n*2,true);
  for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,buf[i]));dv.setInt16(44+i*2,v*32767,true);} return new Blob([ab],{type:"audio/wav"});}
 const midi=n=>440*Math.pow(2,(n-69)/12);
+const MEL=str=>str.trim().split(/\s+/).map(x=>x.split(":").map(Number));
+const CHD={D:[50,54,57],A:[45,49,52],G:[43,47,50],D7:[50,54,57,60],E:[52,56,59],B:[47,51,54],Am:[45,48,52],C:[48,52,55],Em:[52,55,59],F:[53,57,60],
+ GM7:[43,59,62,66],DM7:[38,57,61,66]};
 const SONGS=[
- {name:"Canon (Pachelbel)",lead:"triangle",ch:[[50,54,57],[45,49,52],[47,50,54],[42,45,49],[43,47,50],[38,42,45],[43,47,50],[45,49,52]],pat:[0,1,2,1,0,2,1,2],up:[3,7]},
- {name:"Prélude en do (Bach)",lead:"sine",ch:[[48,52,55,60,64],[48,50,57,62,65],[47,50,55,62,65],[48,52,55,60,64],[48,52,57,64,69],[48,50,54,57,62],[47,50,55,62,67],[47,48,52,55,60]],pat:[0,1,2,3,4,2,3,4],up:[],oct:12},
+ {name:"Canon (Pachelbel)",classic:1,lead:"triangle",bars:[[50,54,57],[45,49,52],[47,50,54],[42,45,49],[43,47,50],[38,42,45],[43,47,50],[45,49,52]],
+  mel:MEL("78:4 76:4 74:4 73:4 71:4 69:4 71:4 73:4")},
+ {name:"Prélude en do (Bach)",classic:1,lead:"sine",ch:[[48,52,55,60,64],[48,50,57,62,65],[47,50,55,62,65],[48,52,55,60,64],[48,52,57,64,69],[48,50,54,57,62],[47,50,55,62,67],[47,48,52,55,60]],pat:[0,1,2,3,4,2,3,4],up:[],oct:12},
+ {name:"Ode à la joie (Beethoven)",classic:1,lead:"triangle",mo:12,bars:"D A D A D A D D".split(" ").map(k=>CHD[k]),
+  mel:MEL("66:1 66:1 67:1 69:1 69:1 67:1 66:1 64:1 62:1 62:1 64:1 66:1 66:1.5 64:.5 64:2 66:1 66:1 67:1 69:1 69:1 67:1 66:1 64:1 62:1 62:1 64:1 66:1 64:1.5 62:.5 62:2")},
+ {name:"Petite musique de nuit (Mozart)",classic:1,lead:"triangle",mo:12,bars:"G G D7 D G G D7 D".split(" ").map(k=>CHD[k]),
+  mel:MEL(("67:1 0:.5 62:.5 67:1 0:.5 62:.5 67:.5 62:.5 67:.5 71:.5 74:2 72:1 0:.5 69:.5 72:1 0:.5 69:.5 72:.5 69:.5 66:.5 69:.5 62:2 ").repeat(2))},
+ {name:"Marche turque (Mozart)",classic:1,lead:"triangle",bpb:2,bars:"Am Am Am Am C G C Em Am Am Am Am C G C Em".split(" ").map(k=>CHD[k]),
+  mel:MEL(("71:.25 69:.25 68:.25 69:.25 72:1 74:.25 72:.25 71:.25 72:.25 76:1 77:.25 76:.25 75:.25 76:.25 83:.25 81:.25 80:.25 81:.25 83:.25 81:.25 80:.25 81:.25 84:1 "+
+   "81:.5 84:.5 83:.5 81:.5 79:.5 81:.5 83:.5 81:.5 79:.5 81:.5 83:.5 81:.5 79:.5 78:.5 76:1 ").repeat(2))},
+ {name:"Le Printemps (Vivaldi)",classic:1,lead:"triangle",mo:12,bars:"E E E E E B E B".split(" ").map(k=>CHD[k]),
+  mel:MEL("68:1 68:1 68:1 66:.5 64:.5 71:3 71:.5 69:.5 68:1 68:1 68:1 66:.5 64:.5 71:3 71:.5 69:.5 68:1 69:.5 71:.5 69:1 68:1 66:3 0:1 68:1 69:.5 71:.5 69:1 68:1 66:2 64:2")},
+ {name:"Gymnopédie n°1 (Satie)",classic:1,calmOnly:1,lead:"sine",bpb:3,acc:"waltz",bars:"GM7 DM7 GM7 DM7 GM7 DM7 GM7 DM7 GM7 DM7 GM7 DM7 GM7 DM7 GM7 DM7".split(" ").map(k=>CHD[k]),
+  mel:MEL("0:12 "+("0:1 78:1 81:1 79:1 78:1 73:1 71:1 73:1 74:1 69:3 66:3 0:3 ").repeat(2))},
+ {name:"Au matin (Grieg)",classic:1,calmOnly:1,lead:"sine",mo:12,bpb:3,bars:"C C C C C G C C C C C C C G".split(" ").map(k=>CHD[k]),
+  mel:MEL(("67:1 64:.5 62:1 60:.5 62:1 64:.5 67:1 64:.5 62:1 60:.5 62:1 64:.5 62:1 64:.5 67:1 64:.5 67:1 69:.5 64:1 69:.5 67:1 64:.5 62:1 60:3.5 ").repeat(2))},
  {name:"Promenade joyeuse",lead:"triangle",ch:[[55,59,62],[50,54,57],[52,55,59],[48,52,55],[55,59,62],[50,54,57],[52,55,59],[48,52,55]],pat:[0,2,1,2,0,2,1,2],up:[3,7]},
  {name:"Sérénade espagnole",lead:"sine",ch:[[57,60,64],[55,59,62],[53,57,60],[52,56,59],[57,60,64],[55,59,62],[53,57,60],[52,56,59]],pat:[0,1,2,1,2,1,0,1],up:[2,6]},
  {name:"Petit jazz",lead:"sine",ch:[[55,58,62,65],[48,52,55,58],[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,58],[53,57,60,64],[53,57,60,64]],pat:[0,1,2,3,2,1,3,1],up:[]},
  {name:"Boîte à musique",lead:"sine",ch:[[48,52,55],[53,57,60],[55,59,62],[48,52,55],[45,48,52],[53,57,60],[55,59,62],[48,52,55]],pat:[0,1,2,1,2,1,2,1],up:[2,4,6],oct:12}
 ];
 let SONG=0;
-function trackMusic(bpm,style,si){const S_=SONGS[si||0],sub=style==="calm"?1:2,dt=60/bpm/sub,beats=32,notes=[],o=S_.oct||0;
+function trackMel(bpm,style,S_){const bpb=S_.bpb||4,nb=S_.bars.length,beats=nb*bpb,sb=60/bpm,notes=[];
+ for(let b=0;b<nb;b++){const ch=S_.bars[b],t0=b*bpb*sb,L=ch.length;
+  if(style==="calm"){
+   if(S_.acc==="waltz"){notes.push({f:midi(ch[0]),t:t0,d:bpb*sb,g:.11,type:"sine"});ch.slice(1).forEach(m=>notes.push({f:midi(m),t:t0+sb,d:2*sb,g:.04,type:"sine"}));}
+   else{notes.push({f:midi(ch[0]-(ch[0]>52?12:0)),t:t0,d:bpb*sb,g:.07,type:"triangle"});for(let k=0;k<bpb;k++)notes.push({f:midi(ch[[0,1,2,1][k%4]%L]+12),t:t0+k*sb,d:sb*1.8,g:.035,type:"sine"});}
+  }else{
+   for(let k=0;k<bpb*2;k++){const t=t0+k*sb/2;notes.push({f:midi(ch[[0,1,2,1][k%4]%L]+12),t,d:sb*.8,g:.03,type:"triangle"});
+    if(k%2===0){const beat=b*bpb+k/2;if(k%4===0)notes.push({f:midi(ch[0]-(ch[0]>52?12:0)),t,d:sb*1.5,g:.12,type:"sine"});
+     notes.push({f:beat%4===0?1700:1200,t,d:.05,g:beat%4===0?.07:.035,type:"square"});}}
+  }}
+ let t=0;for(const [m,d] of S_.mel){ if(m) notes.push({f:midi(m+(S_.mo||0)),t:t*sb,d:Math.max(.2,d*sb*(style==="calm"?1.15:.9)),g:style==="calm"?.09:.12,type:S_.lead||"triangle"}); t+=d; }
+ return synth(beats*sb,notes,true);}
+function trackMusic(bpm,style,si){const S_=SONGS[si||0]; if(S_.mel) return trackMel(bpm,style,S_); return trackArp(bpm,style,S_);}
+function trackArp(bpm,style,S_){const sub=style==="calm"?1:2,dt=60/bpm/sub,beats=32,notes=[],o=S_.oct||0;
  for(let step=0;step<beats*sub;step++){const t=step*dt,beat=Math.floor(step/sub),bar=Math.floor(beat/4)%8,ch=S_.ch[bar],inBar=step%(4*sub),L=ch.length;
   if(style==="calm"){const n=[0,1,2,1][inBar%4]%L;notes.push({f:midi(ch[n]+24+o-(o?12:0)),t,d:dt*1.8,g:.06,type:"sine"});if(inBar===0)notes.push({f:midi(ch[0]+12),t,d:dt*4,g:.06,type:"triangle"});}
   else{const n=ch[S_.pat[inBar%8]%L]+24+o-(L>3?12:0)+(S_.up.includes(inBar)?12:0);notes.push({f:midi(n),t,d:dt*1.6,g:.07,type:S_.lead});
@@ -369,7 +363,7 @@ function softBell(){ play("bell",.8); }
 function blip(){ play("blip",.7); }
 const MUSICS=[[96,"pulse"],[84,"pulse"],[56,"calm"],[64,"calm"]];
 const Music={ el:null,base:1,
- start(bpm,style){ this.stop(); const el=snd(`m_${style}_${bpm}_${SONG}`,()=>trackMusic(bpm,style,SONG)); el.loop=true; el.muted=false; this.base=style==="calm"?.55:.75;
+ start(bpm,style,si){ si=si==null?SONG:si; this.name=SONGS[si].name; this.stop(); const el=snd(`m_${style}_${bpm}_${si}`,()=>trackMusic(bpm,style,si)); el.loop=true; el.muted=false; this.base=style==="calm"?.55:.75;
   el.volume=this.base; try{ el.currentTime=0; const p=el.play(); if(p) p.catch(()=>{}); }catch(e){} this.el=el; },
  vol(v){ if(this.el) this.el.volume=Math.max(0,Math.min(1,this.base*v)); },
  pause(){ if(this.el) this.el.pause(); },
@@ -377,7 +371,7 @@ const Music={ el:null,base:1,
  stop(){ if(this.el){ this.el.pause(); this.el=null; } }
 };
 /* préparation des sons en tâche de fond, puis « déverrouillage » au premier clic */
-(function prep(){ const jobs=[...Object.keys(SFX).map(k=>()=>snd(k,SFX[k])),...MUSICS.map(([b,s])=>()=>snd(`m_${s}_${b}_0`,()=>trackMusic(b,s,0)))];
+(function prep(){ const jobs=[...Object.keys(SFX).map(k=>()=>snd(k,SFX[k]))];
  let i=0; (function next(){ if(i<jobs.length){ try{jobs[i++]();}catch(e){} setTimeout(next,30);} })(); })();
 function primeAll(){ Object.values(SND).forEach(el=>{ if(!el.paused) return; el.muted=true; const p=el.play();
  if(p) p.then(()=>{ if(el.muted){ el.pause(); el.currentTime=0; el.muted=false; } }).catch(()=>{ el.muted=false; }); else el.muted=false; }); }
@@ -390,24 +384,7 @@ if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pi
 function say(t){ if(!S.voice||!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="fr-FR"; if(FRV)u.voice=FRV; u.rate=.95; speechSynthesis.speak(u); }
 
 /* ======================= ORAL ======================= */
-let oral={total:0,left:0,last:0,paused:false,iv:null,warned:false};
-function startOral(min){ oral.total=min*60; oral.left=oral.total; oral.paused=false; oral.warned=false; oral.last=performance.now();
- document.body.style.background=""; $("oralPause").textContent="⏸ Pause"; show("oral"); clearInterval(oral.iv); oral.iv=setInterval(oralTick,200); oralDraw(); }
-function oralTick(){ const n=performance.now(); if(!oral.paused) oral.left-=(n-oral.last)/1000; oral.last=n;
- if(S.warnMin>0 && !oral.warned && oral.left<=S.warnMin*60){ oral.warned=true; softBell(); }
- if(oral.left<=0){ clearInterval(oral.iv); oral.left=0; oralDraw(); endOral(); return; } oralDraw(); }
-function oralDraw(){ const s=Math.ceil(oral.left), m=Math.floor(s/60); $("oralTime").textContent=m+":"+String(s%60).padStart(2,"0");
- const arc=$("ringArc"); arc.style.strokeDashoffset=100-100*oral.left/oral.total;
- arc.style.stroke = oral.left<=S.warnMin*60 && S.warnMin>0 ? "var(--warn)" : "var(--acc)"; }
-function endOral(){ clearInterval(oral.iv); beeps(); setTimeout(beeps,1200);
- const t=THEMES[themeKey()]; $("alarmSub").textContent=`Prochaine étape : pause active ${S.mode==="assis"?"assis":"debout"} · thème ${t.em} ${t.label}`; show("alarm"); }
-$("startOral").onclick=()=>startOral(S.oralMin);
-$("oralPause").onclick=()=>{oral.paused=!oral.paused; $("oralPause").textContent=oral.paused?"▶ Reprendre":"⏸ Pause";};
-$("oralPlus").onclick=()=>{oral.left+=60; oral.total=Math.max(oral.total,oral.left); oral.warned=oral.left<=S.warnMin*60; oralDraw();};
-$("oralEnd").onclick=()=>{oral.left=0; endOral();};
-$("oralQuit").onclick=()=>{clearInterval(oral.iv); show("home");};
-$("morePlus").onclick=()=>{ startOral(2); };
-$("alarmHome").onclick=()=>show("home");
+let oral={paused:false};
 
 /* ======================= ILLUSTRATIONS ======================= */
 function P(b,o){return Object.assign({},b,o||{});}
@@ -656,8 +633,7 @@ function ardBuild(){const L=S.ardLevel;A.items=ACT.map(([k,ic,t],i)=>Object.assi
 function ardOverlay(html){const o=$("ardOv");if(!html){o.style.display="none";return;}o.innerHTML=html;o.style.display="flex";}
 function ardOpen(){
  const cur=document.querySelector(".screen.on").id; A.prev=null;
- if(cur==="oral"){ if(!oral.paused) $("oralPause").click(); A.prev="oral"; }
- else if(cur==="run"){ if(!R.paused) togglePause(); A.prev="run"; }
+ if(cur==="run"){ if(!R.paused) togglePause(); A.prev="run"; }
  else if(cur!=="ard") A.prev=cur;
  document.body.dataset.bg=document.body.style.background; document.body.style.background="#16322a";
  show("ard"); ardStart(); }
@@ -680,12 +656,11 @@ function ardReveal(i){ const it=A.items[i],c=$("ac"+i); blip();
  document.querySelectorAll(".acard").forEach((e,j)=>e.classList.toggle("focus",j===i)); }
 function ardEnd(){ A.phase="end"; clearInterval(A.iv); chime(); document.querySelectorAll(".acard").forEach(e=>e.classList.remove("focus"));
  ardOverlay(`<div class="ovE">🎉</div><div class="ovT">Compte tes ✓ !</div><div class="ovX">Combien sur <b>7</b> ? Et le dessin bonus ?<br>Lève ton ardoise sans parler.</div>
-  <div class="ctrl"><button class="main go" onclick="ardBack()">${A.prev==="oral"?"▶ Reprendre l'oral":A.prev==="run"?"▶ Reprendre la pause":"⬅ Retour"}</button><button onclick="ardStart()">🔁 Nouvelle série</button><button onclick="ardOverlay(null)">👀 Revoir</button></div>`); }
+  <div class="ctrl"><button class="main go" onclick="ardBack()">${A.prev==="run"?"▶ Reprendre la pause":"⬅ Retour"}</button><button onclick="ardStart()">🔁 Nouvelle série</button><button onclick="ardOverlay(null)">👀 Revoir</button></div>`); }
 function ardDraw(){ const s=Math.ceil(A.left); $("ardTime").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
  $("ardBar").style.width=(100*(1-A.left/A.total))+"%"; $("ardSkip").style.display=A.phase==="work"?"":"none"; }
 function ardBack(){ clearInterval(A.iv); ardOverlay(null); document.body.style.background=document.body.dataset.bg||"";
- if(A.prev==="oral"){ show("oral"); if(oral.paused) $("oralPause").click(); }
- else if(A.prev==="run"){ show("run"); if(R.paused) togglePause(); }
+ if(A.prev==="run"){ show("run"); if(R.paused) togglePause(); }
  else show(A.prev||"home"); }
 
 /* ======================= DÉROULÉ ======================= */
@@ -710,8 +685,10 @@ function buildSteps(){
 }
 function figCtx(s){const cc=R.phaseT%10;let b=cc<4?cc/4:1-(cc-4)/6;b=b*b*(3-2*b);
  return {beat:R.phaseT*(s.bpm||60)/60,t:R.el,pt:R.phaseT,dur:s.dur,b};}
-function startRun(){ if(S.music!=="none"){ let k; do{ k=RI(0,SONGS.length-1); }while(SONGS.length>1&&k===SONG&&R.started); SONG=k; R.started=1;
-  MUSICS.forEach(([b,st])=>snd(`m_${st}_${b}_${SONG}`,()=>trackMusic(b,st,SONG))); primeAll(); }
+function startRun(){ if(S.music!=="none"){ const cl=S.music==="classic", idx=SONGS.map((x,i)=>i);
+  const pool=idx.filter(i=>!SONGS[i].calmOnly&&(!cl||SONGS[i].classic)); let k; do{ k=pick(pool); }while(pool.length>1&&k===SONG&&R.started); SONG=k; R.started=1;
+  const calm=idx.filter(i=>SONGS[i].calmOnly); const cp=cl?calm:[...calm,SONG]; R.sy=pick(cp); const cp2=cp.filter(i=>i!==R.sy); R.sd=cp2.length?pick(cp2):R.sy;
+  const bpm=S.mode==="assis"?96:84; [[bpm,"pulse",SONG],[56,"calm",R.sy],[64,"calm",R.sd]].forEach(([b,st,si])=>snd(`m_${st}_${b}_${si}`,()=>trackMusic(b,st,si))); primeAll(); }
  R.steps=buildSteps(); if(!R.steps.length){show("home");return;}
  R.idx=-1; R.phase=null; R.paused=false; $("runPause").textContent="⏸ Pause"; show("run"); goStep(0);
  clearInterval(R.iv); R.last=performance.now(); R.iv=setInterval(runTick,50); }
@@ -723,9 +700,9 @@ function enterPhase(ph){
  const th=THEMES[themeKey()];
  document.body.style.background = ph==="active"?th.bg:PHASE_BG[ph];
  if(ph==="active"){ const bpm=R.steps[R.idx].bpm;
-  if(S.music==="synth") Music.start(bpm,"pulse"); }
- if(ph==="yoga" && S.music!=="none") Music.start(56,"calm");
- if(ph==="doigts" && S.music!=="none"){ Music.start(64,"calm"); Music.vol(.6); }
+  if(S.music!=="none") Music.start(bpm,"pulse",SONG); }
+ if(ph==="yoga" && S.music!=="none") Music.start(56,"calm",R.sy);
+ if(ph==="doigts" && S.music!=="none"){ Music.start(64,"calm",R.sd); Music.vol(.7); }
  if(ph==="silence") chime();
  drawPhaseBar();
 }
@@ -746,7 +723,7 @@ function runTick(){
  const n=performance.now(), dt=(n-R.last)/1000; R.last=n; if(R.paused) return;
  const s=R.steps[R.idx]; R.el+=dt; R.phaseT+=dt;
  $("stepBar").style.width=Math.min(100,100*R.el/s.dur)+"%";
- const rest=R.steps.slice(R.idx).reduce((a,x)=>a+x.dur,0)-R.el; $("runLeft").textContent=(S.music!=="none"?"♪ "+SONGS[SONG].name+" · ":"")+"Reste "+Math.ceil(rest/60)+" min environ";
+ const rest=R.steps.slice(R.idx).reduce((a,x)=>a+x.dur,0)-R.el; $("runLeft").textContent=(S.music!=="none"&&Music.el?"♪ "+Music.name+" · ":"")+"Reste "+Math.ceil(rest/60)+" min environ";
  if(s.beat){ const b=Math.floor(R.phaseT*s.bpm/60)%4; [...$("beats").children].forEach((d,k)=>d.classList.toggle("on",k===b)); }
  if(s.breathe){ $("breath").textContent=(R.phaseT%10)<4?"Inspire…":"Expire…"; }
  if(s.silence){ $("breath").textContent=Math.ceil(s.dur-R.el)+" s"; }
@@ -754,7 +731,7 @@ function runTick(){
  if(R.el>=s.dur) goStep(R.idx+1);
 }
 function finishRun(){ clearInterval(R.iv); Music.stop(); if("speechSynthesis" in window) speechSynthesis.cancel(); chime();
- document.body.style.background=""; $("endSub").textContent=`Durée d'oral prévue : ${fmtMin(S.oralMin)}`; show("end"); }
+ document.body.style.background=""; $("endSub").textContent=""; show("end"); }
 function quitRun(){ clearInterval(R.iv); Music.stop(); if("speechSynthesis" in window) speechSynthesis.cancel(); document.body.style.background=""; show("home"); }
 function togglePause(){ R.paused=!R.paused; $("runPause").textContent=R.paused?"▶ Reprendre":"⏸ Pause"; R.paused?Music.pause():Music.resume(); if(R.paused&&"speechSynthesis" in window) speechSynthesis.cancel(); }
 function nextPhase(){ const ph=R.steps[R.idx].ph; let j=R.idx; while(j<R.steps.length && R.steps[j].ph===ph) j++; goStep(j); }
@@ -763,16 +740,15 @@ $("ardBtn").onclick=ardOpen; $("ardSkip").onclick=()=>{ if(A.phase==="work"){ A.
 $("ardNew").onclick=ardStart; $("ardQuit").onclick=ardBack;
 $("ardPause").onclick=()=>{ A.paused=!A.paused; $("ardPause").textContent=A.paused?"▶":"⏸"; };
 $("testSnd").onclick=()=>chime();
-$("startPause").onclick=startRun; $("goPause").onclick=startRun;
+$("startPause").onclick=startRun;
 $("runPause").onclick=togglePause; $("runNext").onclick=()=>goStep(R.idx+1); $("runPhase").onclick=nextPhase; $("runQuit").onclick=quitRun;
-$("endOral").onclick=()=>startOral(S.oralMin); $("endHome").onclick=()=>show("home");
+$("endOral").onclick=startRun; $("endHome").onclick=()=>show("home");
 
 document.addEventListener("keydown",e=>{
  const on=document.querySelector(".screen.on").id;
  if(e.key==="f"||e.key==="F"){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
  if(on==="run"){ if(e.code==="Space"){e.preventDefault();togglePause();} if(e.key==="ArrowRight") goStep(R.idx+1); if(e.key==="Escape") quitRun(); }
  if(on==="ard" && e.key==="Escape") ardBack();
- if(on==="oral"){ if(e.code==="Space"){e.preventDefault();$("oralPause").click();} if(e.key==="Escape") $("oralQuit").click(); }
 });
 initHome(); document.body.classList.add("home");
 </script>
