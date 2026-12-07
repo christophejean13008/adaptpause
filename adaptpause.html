@@ -68,12 +68,16 @@ input[type=text]{width:100%;padding:.5em;border-radius:10px;border:0;background:
 /* Ardoise silencieuse */
 .ardwrap{position:fixed;top:12px;right:14px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .ardpanel{display:none;width:300px;background:#18294a;border:2px solid #1f8a5b;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-body.home .ardpanel{display:block}
+.ardpanel{display:block}
+body.home .ardwrap{display:none}
+.ctrl{align-items:flex-start}
+.ardhome{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+button.main.ardmain{background:#1f8a5b}
 .ardpanel .chips{gap:6px}.ardpanel .chip{padding:.4em .7em}
 .ardbtn{background:#1f8a5b;color:#fff;font-weight:800;font-size:1.05em;padding:.6em 1.1em;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 body.inard .ardwrap{display:none}
 body.inrun .ardwrap{top:auto;bottom:14px}
-@media (max-width:1300px){body.home #home{padding-right:330px}}
+
 #ard{padding:12px 18px;position:relative}
 .ardtop{display:flex;align-items:center;gap:16px;width:100%;max-width:1500px}
 .ardtop h2{margin:0;font-size:min(4vh,2.2vw)}
@@ -109,11 +113,6 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
 
 
 <div class="ardwrap"><button class="ardbtn" id="ardBtn" title="Lancer à tout moment">🤫 Ardoise silencieuse</button>
-<div class="ardpanel" id="ardPanel">
-  <div class="chips" id="lvlChips"></div>
-  <label class="row">Temps de travail <input type="range" id="ardMin" min="4" max="15" step="1"><span class="val" id="ardMinV"></span></label>
-  <div class="note">7 défis + 1 dessin bonus sur ardoise, correction automatique au tableau. Le bouton reste disponible sur tous les écrans.</div>
-</div>
 </div>
 
 <!-- ARDOISE SILENCIEUSE -->
@@ -150,6 +149,13 @@ footer{margin-top:16px;color:var(--mut);font-size:.8em;text-align:center}
   </div>
   <div class="ctrl">
     <button class="main" id="startPause">▶ Lancer la pause active</button>
+    <div class="ardhome"><button class="main ardmain" id="ardBtnHome">🤫 Ardoise silencieuse</button>
+<div class="ardpanel" id="ardPanel">
+  <div class="chips" id="lvlChips"></div>
+  <label class="row">Temps de travail <input type="range" id="ardMin" min="4" max="15" step="1"><span class="val" id="ardMinV"></span></label>
+  <div class="note">7 défis + 1 dessin bonus sur ardoise, correction automatique au tableau. Le bouton reste aussi disponible pendant la pause.</div>
+</div>
+    </div>
   </div>
   <footer>Espace : pause/reprise · → : étape suivante · Échap : quitter · F : plein écran</footer>
 </section>
@@ -737,7 +743,7 @@ function quitRun(){ clearInterval(R.iv); Music.stop(); if("speechSynthesis" in w
 function togglePause(){ R.paused=!R.paused; $("runPause").textContent=R.paused?"▶ Reprendre":"⏸ Pause"; R.paused?Music.pause():Music.resume(); if(R.paused&&"speechSynthesis" in window) speechSynthesis.cancel(); }
 function nextPhase(){ const ph=R.steps[R.idx].ph; let j=R.idx; while(j<R.steps.length && R.steps[j].ph===ph) j++; goStep(j); }
 
-$("ardBtn").onclick=ardOpen; $("ardSkip").onclick=()=>{ if(A.phase==="work"){ A.left=0; ardStop(); } };
+$("ardBtn").onclick=ardOpen; $("ardBtnHome").onclick=ardOpen; $("ardSkip").onclick=()=>{ if(A.phase==="work"){ A.left=0; ardStop(); } };
 $("ardNew").onclick=ardStart; $("ardQuit").onclick=ardBack;
 $("ardPause").onclick=()=>{ A.paused=!A.paused; $("ardPause").textContent=A.paused?"▶":"⏸"; };
 $("testSnd").onclick=()=>chime();
